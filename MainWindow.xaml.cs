@@ -24,6 +24,14 @@ namespace NexoNew
             };
 
             DataContext = ViewModel;
+            main_grd.Visibility = Visibility.Hidden;
+            Prześlij.Visibility = Visibility.Hidden;
+            txb_szukaj.Visibility = Visibility.Hidden;
+            txb_wynikSzukaj.Visibility = Visibility.Hidden;
+            btn_szukaj.Visibility = Visibility.Hidden;
+            txb_Number.Visibility = Visibility.Hidden;
+
+
         }
 
         public MainWindowViewModel ViewModel { get; }
@@ -82,15 +90,19 @@ namespace NexoNew
             return dane;
         }
 
-        internal static DaneDoUruchomieniaSfery PodajDomyslneDaneDoUruchomienia()
+        internal DaneDoUruchomieniaSfery PodajDomyslneDaneDoUruchomienia()
         {
+
+            string login = txb_login.Text;
+            string haslo = txb_haslo.Text;
             var dane = new DaneDoUruchomieniaSfery()
             {
+
                 Serwer = "(local)\\INSERTNEXO",
                 Baza = "Nexo_Demo_2",
                 Produkt = ProductId.Subiekt,
-                LoginNexo = "Szef",
-                HasloNexo = "robocze"
+                LoginNexo = login,
+                HasloNexo = haslo
             };
             return dane;
         }
@@ -115,6 +127,16 @@ namespace NexoNew
             }
 
             ViewModel.PolaczZeSfera(daneDoUruchomieniaSfery);
+            if (Infos.Text == "Połączenie ze Sferą jest aktywne")
+            {
+                main_grd.Visibility = Visibility.Visible;
+                Prześlij.Visibility = Visibility.Visible;
+                txb_szukaj.Visibility = Visibility.Visible;
+                txb_wynikSzukaj.Visibility = Visibility.Visible;
+                btn_szukaj.Visibility = Visibility.Visible;
+            }
+
+
         }
 
         public void DodajTowar()
@@ -269,37 +291,165 @@ namespace NexoNew
             }
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void znajdźNIP()
         {
 
+        }
 
-            foreach (DataRowView dr in main_grd.ItemsSource)
+
+        private void dodajOfertę()
+        {
+            var sfera = ViewModel.UchwytDoSfery.Asortymenty();
+            var first = sfera.Dane.Wszystkie().ToList();
+            var oferta = ViewModel.UchwytDoSfery.Oferty();
+            var firstoffer = oferta.Dane.Wszystkie().ToList();
+            var asortymenty = ViewModel.UchwytDoSfery.Asortymenty();
+            var szablony = ViewModel.UchwytDoSfery.SzablonyAsortymentu();
+            var dokumentyOferty = ViewModel.UchwytDoSfery.Oferty();
+            var konfFs = ViewModel.UchwytDoSfery.Konfiguracje().DaneDomyslne.Oferta;
+            var podmioty = ViewModel.UchwytDoSfery.Podmioty();
+            int wariant_1 = 1;
+            var klient = podmioty.Dane.Pierwszy(p => p.NIP == txb_Number.Text);
+
+            if (klient != null && txb_wynikSzukaj.Text != "Nie znaleziono klienta o takim numerze")
             {
-                if (dr.Row[0] is true)
+                using (var of = dokumentyOferty.Utworz(konfFs))
                 {
-                    Console.WriteLine("yes");
-                    string zestawNr = dr.Row[1].ToString();
-                    string ConString = ConfigurationManager.ConnectionStrings["ConString"].ConnectionString;
 
-                    string CmdString = string.Empty;
-
-
-                    DataSet ds = new DataSet();
-                    using (SqlConnection connection = new SqlConnection(ConString))
+                    of.Dane.Podmiot = klient;
+                    foreach (DataRowView dr in main_grd.ItemsSource)
                     {
-                        connection.Open();
-                        using (SqlCommand command = new SqlCommand("select Symbol, Ilość1 from ListaDoOferties where CalcId = @zestawNr and Ilość1 > 0", connection))
+                        if (dr.Row[0] is true)
                         {
-                            command.Parameters.Add(new SqlParameter("zestawNr", zestawNr));
+
+
+                            Console.WriteLine("yes");
 
 
 
-                            SqlDataAdapter da = new SqlDataAdapter(command);
-                            da.Fill(ds);
-                            Console.WriteLine(ds.Tables[0].Rows[0].ItemArray[0].ToString());
+
+                            string zestawNr = dr.Row[1].ToString();
+                            string ConString = ConfigurationManager.ConnectionStrings["ConString"].ConnectionString;
+
+                            string CmdString = string.Empty;
+                            string wariant_1a = "Wariant " + wariant_1.ToString();
+                            string nazwaWariantu = wariant_1a;
+                            if (nazwaWariantu != "Wariant 1")
+                            {
+                                of.DodajNowyWariant(nazwaWariantu);
+                            };
+                            DataSet ds = new DataSet();
+                            using (SqlConnection connection = new SqlConnection(ConString))
+                            {
+                                connection.Open();
+                                using (SqlCommand command = new SqlCommand("select Symbol, Ilość1 from ListaDoOferties where CalcId = @zestawNr and Ilość1 > 0", connection))
+                                {
+                                    command.Parameters.Add(new SqlParameter("zestawNr", zestawNr));
+
+
+
+                                    SqlDataAdapter da = new SqlDataAdapter(command);
+                                    da.Fill(ds);
+                                    int dsCount = ds.Tables[0].Rows.Count;
+
+
+                                    for (int i = 0; i < dsCount; i++)
+                                    {
+                                        Console.WriteLine(ds.Tables[0].Rows[i].ItemArray[0].ToString());
+                                        Console.WriteLine(ds.Tables[0].Rows[i].ItemArray[1].ToString());
+                                        decimal ilość = Convert.ToDecimal(ds.Tables[0].Rows[i].ItemArray[1].ToString());
+
+                                        if (wariant_1a == "Wariant 1")
+                                        {
+                                            PozycjaDokumentu nowaPozycja = new PozycjaDokumentu();
+                                            var asortyment = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            nowaPozycja = of.Pozycje.Dodaj(asortyment, ilość, asortyment.JednostkaSprzedazy);
+                                            AspektWariantu wariant = new AspektWariantu();
+                                            wariant = of.Where(n => n.Nazwa == "Wariant 1").FirstOrDefault();
+                                            of.DodajPozycjeDoWariantu(wariant, nowaPozycja);
+                                        }
+                                        else if (wariant_1a == "Wariant 2")
+                                        {
+                                            PozycjaDokumentu nowaPozycja1 = new PozycjaDokumentu();
+                                            var asortyment1 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            nowaPozycja1 = of.Pozycje.Dodaj(asortyment1, ilość, asortyment1.JednostkaSprzedazy);
+                                            AspektWariantu wariant1 = new AspektWariantu();
+                                            wariant1 = of.Where(n => n.Nazwa == "Wariant 2").FirstOrDefault();
+                                            of.DodajPozycjeDoWariantu(wariant1, nowaPozycja1);
+                                        }
+                                        else if (wariant_1a == "Wariant 3")
+                                        {
+                                            PozycjaDokumentu nowaPozycja2 = new PozycjaDokumentu();
+                                            var asortyment2 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            nowaPozycja2 = of.Pozycje.Dodaj(asortyment2, ilość, asortyment2.JednostkaSprzedazy);
+                                            AspektWariantu wariant2 = new AspektWariantu();
+                                            wariant2 = of.Where(n => n.Nazwa == "Wariant 3").FirstOrDefault();
+                                            of.DodajPozycjeDoWariantu(wariant2, nowaPozycja2);
+                                        }
+                                        else if (wariant_1a == "Wariant 4")
+                                        {
+                                            PozycjaDokumentu nowaPozycja3 = new PozycjaDokumentu();
+                                            var asortyment3 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            nowaPozycja3 = of.Pozycje.Dodaj(asortyment3, ilość, asortyment3.JednostkaSprzedazy);
+                                            AspektWariantu wariant3 = new AspektWariantu();
+                                            wariant3 = of.Where(n => n.Nazwa == "Wariant 4").FirstOrDefault();
+                                            of.DodajPozycjeDoWariantu(wariant3, nowaPozycja3);
+                                        }
+                                        else if (wariant_1a == "Wariant 5")
+                                        {
+                                            PozycjaDokumentu nowaPozycja4 = new PozycjaDokumentu();
+                                            var asortyment4 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            nowaPozycja4 = of.Pozycje.Dodaj(asortyment4, ilość, asortyment4.JednostkaSprzedazy);
+                                            AspektWariantu wariant4 = new AspektWariantu();
+                                            wariant4 = of.Where(n => n.Nazwa == "Wariant 5").FirstOrDefault();
+                                            of.DodajPozycjeDoWariantu(wariant4, nowaPozycja4);
+                                        }
+                                        else if (wariant_1a == "Wariant 6")
+                                        {
+                                            PozycjaDokumentu nowaPozycja5 = new PozycjaDokumentu();
+                                            var asortyment5 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            nowaPozycja5 = of.Pozycje.Dodaj(asortyment5, ilość, asortyment5.JednostkaSprzedazy);
+                                            AspektWariantu wariant5 = new AspektWariantu();
+                                            wariant5 = of.Where(n => n.Nazwa == "Wariant 6").FirstOrDefault();
+                                            of.DodajPozycjeDoWariantu(wariant5, nowaPozycja5);
+                                        }
+
+
+                                        //PozycjaDokumentu nowaPozycja1 = new PozycjaDokumentu();
+                                        //var asortyment1 = asortymenty.Dane.Wszystkie(t => t.Symbol == "ZELALGI").First();
+                                        //nowaPozycja1 = of.Pozycje.Dodaj(asortyment1, 5m, asortyment1.JednostkaSprzedazy);
+                                        //AspektWariantu wariant1 = new AspektWariantu();
+                                        //wariant1 = of.Where(n => n.Nazwa == "Wariant 1").FirstOrDefault();
+                                        //of.DodajPozycjeDoWariantu(wariant1, nowaPozycja1);
+
+
+                                    }
+
+
+                                }
+
+
+                            }
+                            wariant_1++;
+
 
                         }
+                        else
+                        {
+                            Console.WriteLine("no");
+                        }
+                    }
 
+                    Console.Write("Zapis ");
+                    if (of.Zapisz())
+                    {
+                        Console.WriteLine(of.Dane.NumerWewnetrzny.PelnaSygnatura);
+                    }
+
+                    else
+                    {
+                        var bledy = of.PobierzKomunikatyBledow();
+                        Console.WriteLine("Błędy: ", bledy);
 
                     }
 
@@ -307,36 +457,45 @@ namespace NexoNew
 
 
 
-
-
-
-
-
-
-
-
-
-
                 }
-                else
-                {
-                    Console.WriteLine("no");
-                }
+
+            }
+            else
+            {
+
             }
 
+        }
 
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
 
+            dodajOfertę();
 
-            //DataRowView dataRowView = (DataRowView)main_grd.SelectedItem;
-            //if (dataRowView != null)
-            //{
-            //    var ID = dataRowView.Row[0];
-            //}
-            //else
-            //{
+        }
 
-            //}
+        private void Szukaj_Click(object sender, RoutedEventArgs e)
+        {
+            var sfera = ViewModel.UchwytDoSfery.Asortymenty();
+            var first = sfera.Dane.Wszystkie().ToList();
+            var oferta = ViewModel.UchwytDoSfery.Oferty();
+            var firstoffer = oferta.Dane.Wszystkie().ToList();
+            var asortymenty = ViewModel.UchwytDoSfery.Asortymenty();
+            var szablony = ViewModel.UchwytDoSfery.SzablonyAsortymentu();
+            var dokumentyOferty = ViewModel.UchwytDoSfery.Oferty();
+            var konfFs = ViewModel.UchwytDoSfery.Konfiguracje().DaneDomyslne.Oferta;
+            var podmioty = ViewModel.UchwytDoSfery.Podmioty();
 
+            var klient = podmioty.Dane.Pierwszy(p => p.NIP == txb_szukaj.Text);
+            txb_Number.Text = txb_szukaj.Text;
+            if (klient != null && klient.NIP != "")
+            {
+                txb_wynikSzukaj.Text = klient.NazwaSkrocona.ToString() + ", " + klient.AdresPodstawowy.Linia1.ToString() + ", " + klient.AdresPodstawowy.Linia2.ToString();
+            }
+            else
+            {
+                txb_wynikSzukaj.Text = "Nie znaleziono klienta o takim numerze";
+            }
         }
     }
 }

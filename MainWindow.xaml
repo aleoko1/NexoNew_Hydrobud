@@ -5,32 +5,26 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:NexoNew"
         mc:Ignorable="d"        
-        Title="InsERT nexo SDK" Height="517" Width="450">
+        Title="InsERT nexo SDK" Height="700" Width="450">
 
     <Window.Resources>
-        
+
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
     </Window.Resources>
-    
-    <StackPanel>
+
+    <StackPanel Margin="0,0,0,0">
 
         <DockPanel LastChildFill="True">
 
-			<WrapPanel DockPanel.Dock="Top" Orientation="Horizontal">
-				<TextBlock Padding="4" Margin="8" FontSize="14" >
-				    <Run Text="Wersja Sfery:" />
-				    <Run Text="{Binding WersjaSfery, Mode=OneTime}" />
-				</TextBlock>
+            <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                <TextBlock Padding="4" Margin="8" FontSize="14" ><Run Text="Wersja Sfery:" /><Run Text=" "/><Run Text="{Binding WersjaSfery, Mode=OneTime}" /></TextBlock>
 
-				<TextBlock Padding="4" Margin="8" FontSize="14" 
-						   Visibility="{Binding CzyJestBaza, Converter={StaticResource BooleanToVisibilityConverter}}">
-				    <Run Text="Baza:" />
-				    <Run Text="{Binding Baza, Mode=OneWay}" />
-				</TextBlock>
-			</WrapPanel>
+                <TextBlock Padding="4" Margin="8" FontSize="14" 
+						   Visibility="{Binding CzyJestBaza, Converter={StaticResource BooleanToVisibilityConverter}}"><Run Text="Baza:" /><Run Text=" "/><Run Text="{Binding Baza, Mode=OneWay}" /></TextBlock>
+            </WrapPanel>
 
-			<Ellipse DockPanel.Dock="Left" Width="25" Height="25" Margin="8 8 2 8">
+            <Ellipse DockPanel.Dock="Left" Width="25" Height="25" Margin="8 8 2 8">
                 <Ellipse.Style>
                     <Style TargetType="{x:Type Ellipse}">
                         <Setter Property="Fill" Value="Red" />
@@ -65,7 +59,7 @@
                 </Button.Style>
             </Button>
 
-            <TextBlock DockPanel.Dock="Left" 
+            <TextBlock x:Name="Infos" DockPanel.Dock="Left" 
                        Padding="4" Margin="2 8 4 8"
                        FontSize="14" FontWeight="SemiBold">
                 <TextBlock.Style>
@@ -83,6 +77,12 @@
                 </TextBlock.Style>
             </TextBlock>
         </DockPanel>
+        <WrapPanel Height="24">
+            <Label Content="Login:" Margin="20,0,0,0" HorizontalAlignment="Center"/>
+            <TextBox x:Name="txb_login" TextWrapping="Wrap" Width="120"/>
+            <Label Content="Hasło:"/>
+            <TextBox x:Name="txb_haslo" TextWrapping="Wrap" Width="120"/>
+        </WrapPanel>
 
         <Grid Visibility="{Binding CzyTrwaUruchamianieSfery, Converter={StaticResource BooleanToVisibilityConverter}}"
               Margin="12 8" Height="25">
@@ -91,17 +91,21 @@
                        FontSize="14" FontWeight="SemiBold"
                        Padding="4" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Grid>
+        <WrapPanel Height="73" Width="412">
+            <TextBox x:Name="txb_szukaj" Height="20" Width="137"/>
+            <Button x:Name="btn_szukaj" DockPanel.Dock="Right" 
+                    Margin="64 8 8 8" Padding="8 4"
+                    Content="Szukaj NIP/PESEL/Nr" Height="31" Width="160" Click="Szukaj_Click">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}"/>
+                </Button.Style>
 
+            </Button>
+            <TextBox x:Name="txb_wynikSzukaj" IsReadOnly="True" Width="402"/>
 
-        <Button Margin="12 8" Padding="8 4" FontSize="14"
-                HorizontalAlignment="Center"
-                Content="Dodaj do oferty"
-                Visibility="{Binding CzySferaJestUruchomiona, Converter={StaticResource BooleanToVisibilityConverter}}"
-                Click="UruchomButton_Click"/>
-        <DataGrid x:Name="main_grd" Height="181" ColumnWidth="SizeToCells" d:ItemsSource="{d:SampleData ItemCount=6}">
-   
-
-        </DataGrid>
-        <Button Content="Button" Height="47" Width="126" Click="Button_Click"/>
+        </WrapPanel>
+        <DataGrid x:Name="main_grd" Height="342" ColumnWidth="SizeToCells" d:ItemsSource="{d:SampleData ItemCount=20}"/>
+        <Button x:Name="Prześlij" Content="Prześlij" Height="47" Width="126" Click="Button_Click"/>
+        <TextBox x:Name="txb_Number" Height="16" TextWrapping="Wrap"  Width="116"/>
     </StackPanel>
 </Window>

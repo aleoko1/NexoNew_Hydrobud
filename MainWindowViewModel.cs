@@ -1,5 +1,6 @@
 ﻿using InsERT.Moria.Sfera;
 using System;
+using System.Windows;
 
 namespace NexoNew
 {
@@ -72,11 +73,15 @@ namespace NexoNew
                     UchwytDoSfery = Uchwyty.UtworzNowy(daneDoUruchomieniaSfery, postep);
 
                     CzySferaJestUruchomiona = true;
+
                 }
             }
             catch (Exception e)
             {
-                ExceptionHandler?.Invoke(e);
+                //ExceptionHandler?.Invoke(e);
+                MessageBox.Show("Błędny login lub hasło: ", "Exception Sample", MessageBoxButton.OK, MessageBoxImage.Error);
+
+
             }
             finally
             {

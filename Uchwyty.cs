@@ -18,6 +18,8 @@ namespace NexoNew
             };
 
             var sfera = mp.Polacz(danePolaczenia, dane.Produkt, postep);
+
+
             _ = sfera.ZalogujOperatora(dane.LoginNexo, dane.HasloNexo);
 
             return sfera;
