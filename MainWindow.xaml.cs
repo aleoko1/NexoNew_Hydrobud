@@ -30,6 +30,7 @@ namespace NexoNew
             txb_wynikSzukaj.Visibility = Visibility.Hidden;
             btn_szukaj.Visibility = Visibility.Hidden;
             txb_Number.Visibility = Visibility.Hidden;
+            main_grd.CanUserAddRows = false;
 
 
         }
@@ -83,9 +84,9 @@ namespace NexoNew
             var dane = new DaneDoUruchomieniaSfery()
             {
                 DanePolaczenia = danePolaczenia,
-                Produkt = ProductId.Subiekt,
-                LoginNexo = "Szef",
-                HasloNexo = "robocze"
+                Produkt = ProductId.Gestor,
+                LoginNexo = "Piotr Testowy",
+                HasloNexo = "Piotr1"
             };
             return dane;
         }
@@ -97,12 +98,13 @@ namespace NexoNew
             string haslo = txb_haslo.Text;
             var dane = new DaneDoUruchomieniaSfery()
             {
-
-                Serwer = "(local)\\INSERTNEXO",
-                Baza = "Nexo_Demo_2",
-                Produkt = ProductId.Subiekt,
-                LoginNexo = login,
-                HasloNexo = haslo
+                Serwer = "192.168.6.12\\insertgt",
+                Baza = "Nexo_GOLDTRADE",
+                Produkt = ProductId.Gestor,
+                LoginNexo = "Piotr Testowy",
+                HasloNexo = "Piotr!",
+                LoginSql = "sa",
+                HasloSql = "Hydrobud2019!"
             };
             return dane;
         }
@@ -291,11 +293,6 @@ namespace NexoNew
             }
         }
 
-        private void znajdźNIP()
-        {
-
-        }
-
 
         private void dodajOfertę()
         {
@@ -362,7 +359,7 @@ namespace NexoNew
                                         if (wariant_1a == "Wariant 1")
                                         {
                                             PozycjaDokumentu nowaPozycja = new PozycjaDokumentu();
-                                            var asortyment = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            var asortyment = asortymenty.Dane.Wszystkie(t => t.Symbol == (ds.Tables[0].Rows[i].ItemArray[1].ToString())).First();
                                             nowaPozycja = of.Pozycje.Dodaj(asortyment, ilość, asortyment.JednostkaSprzedazy);
                                             AspektWariantu wariant = new AspektWariantu();
                                             wariant = of.Where(n => n.Nazwa == "Wariant 1").FirstOrDefault();
@@ -371,7 +368,7 @@ namespace NexoNew
                                         else if (wariant_1a == "Wariant 2")
                                         {
                                             PozycjaDokumentu nowaPozycja1 = new PozycjaDokumentu();
-                                            var asortyment1 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            var asortyment1 = asortymenty.Dane.Wszystkie(t => t.Symbol == (ds.Tables[0].Rows[i].ItemArray[1].ToString())).First();
                                             nowaPozycja1 = of.Pozycje.Dodaj(asortyment1, ilość, asortyment1.JednostkaSprzedazy);
                                             AspektWariantu wariant1 = new AspektWariantu();
                                             wariant1 = of.Where(n => n.Nazwa == "Wariant 2").FirstOrDefault();
@@ -380,7 +377,7 @@ namespace NexoNew
                                         else if (wariant_1a == "Wariant 3")
                                         {
                                             PozycjaDokumentu nowaPozycja2 = new PozycjaDokumentu();
-                                            var asortyment2 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            var asortyment2 = asortymenty.Dane.Wszystkie(t => t.Symbol == (ds.Tables[0].Rows[i].ItemArray[1].ToString())).First();
                                             nowaPozycja2 = of.Pozycje.Dodaj(asortyment2, ilość, asortyment2.JednostkaSprzedazy);
                                             AspektWariantu wariant2 = new AspektWariantu();
                                             wariant2 = of.Where(n => n.Nazwa == "Wariant 3").FirstOrDefault();
@@ -389,7 +386,7 @@ namespace NexoNew
                                         else if (wariant_1a == "Wariant 4")
                                         {
                                             PozycjaDokumentu nowaPozycja3 = new PozycjaDokumentu();
-                                            var asortyment3 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            var asortyment3 = asortymenty.Dane.Wszystkie(t => t.Symbol == (ds.Tables[0].Rows[i].ItemArray[1].ToString())).First();
                                             nowaPozycja3 = of.Pozycje.Dodaj(asortyment3, ilość, asortyment3.JednostkaSprzedazy);
                                             AspektWariantu wariant3 = new AspektWariantu();
                                             wariant3 = of.Where(n => n.Nazwa == "Wariant 4").FirstOrDefault();
@@ -398,7 +395,7 @@ namespace NexoNew
                                         else if (wariant_1a == "Wariant 5")
                                         {
                                             PozycjaDokumentu nowaPozycja4 = new PozycjaDokumentu();
-                                            var asortyment4 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            var asortyment4 = asortymenty.Dane.Wszystkie(t => t.Symbol == (ds.Tables[0].Rows[i].ItemArray[1].ToString())).First();
                                             nowaPozycja4 = of.Pozycje.Dodaj(asortyment4, ilość, asortyment4.JednostkaSprzedazy);
                                             AspektWariantu wariant4 = new AspektWariantu();
                                             wariant4 = of.Where(n => n.Nazwa == "Wariant 5").FirstOrDefault();
@@ -407,7 +404,7 @@ namespace NexoNew
                                         else if (wariant_1a == "Wariant 6")
                                         {
                                             PozycjaDokumentu nowaPozycja5 = new PozycjaDokumentu();
-                                            var asortyment5 = asortymenty.Dane.Wszystkie(t => t.Symbol == "BANAW200").First();
+                                            var asortyment5 = asortymenty.Dane.Wszystkie(t => t.Symbol == (ds.Tables[0].Rows[i].ItemArray[1].ToString())).First();
                                             nowaPozycja5 = of.Pozycje.Dodaj(asortyment5, ilość, asortyment5.JednostkaSprzedazy);
                                             AspektWariantu wariant5 = new AspektWariantu();
                                             wariant5 = of.Where(n => n.Nazwa == "Wariant 6").FirstOrDefault();
@@ -476,15 +473,20 @@ namespace NexoNew
 
         private void Szukaj_Click(object sender, RoutedEventArgs e)
         {
-            var sfera = ViewModel.UchwytDoSfery.Asortymenty();
-            var first = sfera.Dane.Wszystkie().ToList();
-            var oferta = ViewModel.UchwytDoSfery.Oferty();
-            var firstoffer = oferta.Dane.Wszystkie().ToList();
-            var asortymenty = ViewModel.UchwytDoSfery.Asortymenty();
-            var szablony = ViewModel.UchwytDoSfery.SzablonyAsortymentu();
-            var dokumentyOferty = ViewModel.UchwytDoSfery.Oferty();
-            var konfFs = ViewModel.UchwytDoSfery.Konfiguracje().DaneDomyslne.Oferta;
-            var podmioty = ViewModel.UchwytDoSfery.Podmioty();
+            DanePolaczenia danePolaczenia = DanePolaczenia.Jawne("192.168.6.12\\insertgt", "Nexo_GOLDTRADE", uzytkownikSerwera: "sa", hasloUzytkownikaSerwera: "Hydrobud2019!");
+            MenedzerPolaczen mp = new MenedzerPolaczen();
+            Uchwyt sfera = mp.Polacz(danePolaczenia, ProductId.Gestor);
+            sfera.ZalogujOperatora("Piotr Testowy", "Piotr1");
+            //var sfera = ViewModel.UchwytDoSfery.Asortymenty();
+            //var first = sfera.Dane.Wszystkie().ToList();
+            //var oferta = ViewModel.UchwytDoSfery.Oferty();
+            //var firstoffer = oferta.Dane.Wszystkie().ToList();
+            //var asortymenty = ViewModel.UchwytDoSfery.Asortymenty();
+            //var szablony = ViewModel.UchwytDoSfery.SzablonyAsortymentu();
+            //var dokumentyOferty = ViewModel.UchwytDoSfery.Oferty();
+            //var konfFs = ViewModel.UchwytDoSfery.Konfiguracje().DaneDomyslne.Oferta;
+            //var podmioty = ViewModel.UchwytDoSfery.Podmioty();
+            var podmioty = sfera.Podmioty();
 
             var klient = podmioty.Dane.Pierwszy(p => p.NIP == txb_szukaj.Text);
             txb_Number.Text = txb_szukaj.Text;

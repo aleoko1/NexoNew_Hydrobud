@@ -7,9 +7,8 @@
 # Jeżeli chcemy podać więcej niż jedną nazwę bazy danych, należy dopisać kolejne
 # parametry 'BazaDanych' (plik może zawierać dowolną liczbę takich parametrów).
 
-Serwer=(local)
-UwierzytelnianieWindows=Tak
-#Uzytkownik=
-#Haslo=
-BazaDanych=Nexo_Demo_1
-#BazaDanych=Nexo_Demo_2
+Serwer=192.168.6.12\insertgt
+UwierzytelnianieWindows=Nie
+Uzytkownik=sa
+Haslo=Hydrobud2019!
+BazaDanych=Nexo_GOLDTRADE

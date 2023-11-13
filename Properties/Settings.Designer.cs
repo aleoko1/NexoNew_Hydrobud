@@ -26,12 +26,13 @@ namespace NexoNew.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=SQL8005.site4now.net;Initial Catalog=db_a8eef9_gold;Persist Security " +
-            "Info=True;User ID=db_a8eef9_gold_admin;Password=xC6E6sG9ei6Gg;MultipleActiveResu" +
-            "ltSets=True;Application Name=EntityFramework")]
-        public string db_a8eef9_goldConnectionString {
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=192.168.6.12\\insertgt;Initial Catalog=Nexo_GOLDTRADE;Persist Security" +
+            " Info=True;User ID=sa;Password=Hydrobud2019!;MultipleActiveResultSets=True;Appli" +
+            "cation Name=EntityFramework")]
+        public string Nexo_GOLDTRADEConnectionString
+        {
             get {
-                return ((string)(this["db_a8eef9_goldConnectionString"]));
+                return ((string)(this["Nexo_GOLDTRADEConnectionString"]));
             }
         }
     }
