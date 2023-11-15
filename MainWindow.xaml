@@ -40,7 +40,7 @@
                 </Ellipse.Style>
             </Ellipse>
 
-            <Button DockPanel.Dock="Right" 
+            <Button DockPanel.Dock="Right" Cursor="Hand"
                     Margin="4 8 8 8" Padding="8 4"
                     FontSize="14"
                     Content="Połącz ze Sferą" 
@@ -78,9 +78,9 @@
             </TextBlock>
         </DockPanel>
         <WrapPanel Height="24">
-            <Label Content="Login:" Margin="20,0,0,0" HorizontalAlignment="Center"/>
+            <Label x:Name="lbl_login" Content="Login:" Margin="20,0,0,0" HorizontalAlignment="Center"/>
             <TextBox x:Name="txb_login" TextWrapping="Wrap" Width="120"/>
-            <Label Content="Hasło:"/>
+            <Label x:Name="lbl_haslo" Content="Hasło:"/>
             <TextBox x:Name="txb_haslo" TextWrapping="Wrap" Width="120"/>
         </WrapPanel>
 
@@ -93,7 +93,7 @@
         </Grid>
         <WrapPanel Height="73" Width="412">
             <TextBox x:Name="txb_szukaj" Height="20" Width="137"/>
-            <Button x:Name="btn_szukaj" DockPanel.Dock="Right" 
+            <Button x:Name="btn_szukaj" Cursor="Hand" DockPanel.Dock="Right" 
                     Margin="64 8 8 8" Padding="8 4"
                     Content="Szukaj NIP/PESEL/Nr" Height="31" Width="160" Click="Szukaj_Click">
                 <Button.Style>
@@ -105,7 +105,11 @@
 
         </WrapPanel>
         <DataGrid x:Name="main_grd" Height="342" ColumnWidth="SizeToCells" d:ItemsSource="{d:SampleData ItemCount=20}"/>
-        <Button x:Name="Prześlij" Content="Prześlij" Height="47" Width="126" Click="Button_Click"/>
+        <Button x:Name="Prześlij" Cursor="Hand" Content="Prześlij" Height="47" Width="126" Click="Button_Click">
+            <Button.Style>
+                <Style TargetType="{x:Type Button}"/>
+            </Button.Style>
+        </Button>
         <TextBox x:Name="txb_Number" Height="16" TextWrapping="Wrap"  Width="116"/>
     </StackPanel>
 </Window>

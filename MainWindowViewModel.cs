@@ -24,7 +24,7 @@ namespace NexoNew
             get => _baza;
             set
             {
-                _baza = value;
+                _baza = value; 
                 OnPropertyChanged(nameof(Baza));
                 OnPropertyChanged(nameof(CzyJestBaza));
             }
