@@ -83,7 +83,7 @@ namespace NexoNew
         {
 
             string login = txb_login.Text;
-            string haslo = txb_haslo.Text;
+            string haslo = txb_haslo.Password;
             var dane = new DaneDoUruchomieniaSfery()
             {
 
@@ -99,11 +99,11 @@ namespace NexoNew
         {
 
             string login = txb_login.Text;
-            string haslo = txb_haslo.Text;
+            string haslo = txb_haslo.Password;
             var dane = new DaneDoUruchomieniaSfery()
             {
                 Serwer = "192.168.6.12\\insertgt",
-                Baza = "Nexo_HYDROBUD",
+                Baza = "Nexo_GOLDTRADE",
                 Produkt = ProductId.Gestor,
                 LoginNexo = login,
                 HasloNexo = haslo,
@@ -305,8 +305,8 @@ namespace NexoNew
         private void dodajOfertę()
         {
             string login = txb_login.Text;
-            string haslo = txb_haslo.Text;
-            DanePolaczenia danePolaczenia = DanePolaczenia.Jawne("192.168.6.12\\insertgt", "Nexo_HYDROBUD", uzytkownikSerwera: "sa", hasloUzytkownikaSerwera: "Hydrobud2019!");
+            string haslo = txb_haslo.Password;
+            DanePolaczenia danePolaczenia = DanePolaczenia.Jawne("192.168.6.12\\insertgt", "Nexo_GOLDTRADE", uzytkownikSerwera: "sa", hasloUzytkownikaSerwera: "Hydrobud2019!");
             MenedzerPolaczen mp = new MenedzerPolaczen();
             Uchwyt sfera = mp.Polacz(danePolaczenia, ProductId.Gestor);
             sfera.ZalogujOperatora(login, haslo);
@@ -510,9 +510,9 @@ namespace NexoNew
             //btn_szukaj.Content = "Szukam...";
 
             string login = txb_login.Text;
-            string haslo = txb_haslo.Text;
+            string haslo = txb_haslo.Password;
 
-            DanePolaczenia danePolaczenia = DanePolaczenia.Jawne("192.168.6.12\\insertgt", "Nexo_HYDROBUD", uzytkownikSerwera: "sa", hasloUzytkownikaSerwera: "Hydrobud2019!");
+            DanePolaczenia danePolaczenia = DanePolaczenia.Jawne("192.168.6.12\\insertgt", "Nexo_GOLDTRADE", uzytkownikSerwera: "sa", hasloUzytkownikaSerwera: "Hydrobud2019!");
             MenedzerPolaczen mp = new MenedzerPolaczen();
             Uchwyt sfera = mp.Polacz(danePolaczenia, ProductId.Gestor);
             sfera.ZalogujOperatora(login, haslo);
