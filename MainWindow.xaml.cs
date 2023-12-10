@@ -29,6 +29,8 @@ namespace NexoNew
             txb_szukaj.Visibility = Visibility.Hidden;
             txb_wynikSzukaj.Visibility = Visibility.Hidden;
             btn_szukaj.Visibility = Visibility.Hidden;
+            btn_szukaj1.Visibility = Visibility.Hidden;
+            txb_szukaj1.Visibility = Visibility.Hidden;
             txb_Number.Visibility = Visibility.Hidden;
             main_grd.CanUserAddRows = false;
 
@@ -138,8 +140,10 @@ namespace NexoNew
                 main_grd.Visibility = Visibility.Visible;
                 Prześlij.Visibility = Visibility.Visible;
                 txb_szukaj.Visibility = Visibility.Visible;
+                btn_szukaj1.Visibility = Visibility.Visible;
                 txb_wynikSzukaj.Visibility = Visibility.Visible;
                 btn_szukaj.Visibility = Visibility.Visible;
+                btn_szukaj1.Visibility = Visibility.Visible;
                 txb_login.Visibility = Visibility.Hidden;
                 txb_haslo.Visibility = Visibility.Hidden;
                 lbl_login.Visibility = Visibility.Hidden;
@@ -326,7 +330,7 @@ namespace NexoNew
             var klient = podmioty.Dane.Pierwszy(p => p.NIP == txb_Number.Text);
 
 
-            if (klient != null && txb_wynikSzukaj.Text != "Nie znaleziono klienta o takim numerze")
+            if (klient != null && txb_wynikSzukaj.Text != "Nie znaleziono klienta o takim numerze lub symbolu")
             {
                 using (var of = dokumentyOferty.Utworz(konfFs))
                 {
@@ -527,9 +531,9 @@ namespace NexoNew
             //var podmioty = ViewModel.UchwytDoSfery.Podmioty();
             var podmioty = sfera.Podmioty();
 
-            var klient = podmioty.Dane.Pierwszy(p => p.NIP == txb_szukaj.Text);
+            var klient = podmioty.Dane.Pierwszy(p => p.NIP == txb_szukaj.Text || p.Sygnatura.PelnaSygnatura == txb_szukaj.Text);
             txb_Number.Text = txb_szukaj.Text;
-            if (klient != null && klient.NIP != "")
+            if (klient != null && klient.NIP != "" && klient.Sygnatura.PelnaSygnatura != "")
             {
                 txb_wynikSzukaj.Text = klient.NazwaSkrocona.ToString() + ", " + klient.AdresPodstawowy.Linia1.ToString() + ", " + klient.AdresPodstawowy.Linia2.ToString();
                 //btn_szukaj.IsEnabled = true;
@@ -537,7 +541,7 @@ namespace NexoNew
             }
             else
             {
-                txb_wynikSzukaj.Text = "Nie znaleziono klienta o takim numerze";
+                txb_wynikSzukaj.Text = "Nie znaleziono klienta o takim numerze, symbolu";
                 //btn_szukaj.IsEnabled = true;
                 //btn_szukaj.Content = "Szukaj NIP/ PESEL / Nr";
 
@@ -549,5 +553,45 @@ namespace NexoNew
             szukaj();
         }
 
+
+        private void FillDataGrid1()
+
+        {
+            string szukaj = txb_szukaj1.Text;
+
+
+            string ConString = ConfigurationManager.ConnectionStrings["ConString"].ConnectionString;
+
+            string CmdString = string.Empty;
+
+            using (SqlConnection con = new SqlConnection(ConString))
+
+            {
+
+                CmdString = "SELECT TemporaryBool, CalculatorId, Nazwa FROM dbo.Calculators WHERE Nazwa LIKE @Szukaj ORDER BY CalculatorId DESC";
+
+                SqlCommand cmd = new SqlCommand(CmdString, con);
+                cmd.Parameters.AddWithValue("@Szukaj", "%" + szukaj + "%");
+                SqlDataAdapter sda = new SqlDataAdapter(cmd);
+
+                DataTable dt = new DataTable("Calculators");
+
+                sda.Fill(dt);
+
+                main_grd.ItemsSource = dt.DefaultView;
+
+            }
+
+        }
+
+
+
+
+
+
+        private void Szukaj1_Click(object sender, RoutedEventArgs e)
+        {
+            FillDataGrid1();
+        }
     }
 }

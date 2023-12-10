@@ -104,6 +104,16 @@
             <TextBox x:Name="txb_wynikSzukaj" IsReadOnly="True" Width="402"/>
 
         </WrapPanel>
+        <WrapPanel Height="73" Width="412">
+            <TextBox x:Name="txb_szukaj1" Height="20" Width="137"/>
+            <Button x:Name="btn_szukaj1" Cursor="Hand" DockPanel.Dock="Right" 
+            Margin="64 8 8 8" Padding="8 4"
+            Content="Szukaj Oferty" Height="31" Width="160" Click="Szukaj1_Click">
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}"/>
+                </Button.Style>
+            </Button>
+        </WrapPanel>
         <DataGrid x:Name="main_grd" Height="342" ColumnWidth="SizeToCells" d:ItemsSource="{d:SampleData ItemCount=20}"/>
         <Button x:Name="Prześlij" Cursor="Hand" Content="Prześlij" Height="47" Width="126" Click="Button_Click">
             <Button.Style>
