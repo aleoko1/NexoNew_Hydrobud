@@ -14,10 +14,19 @@
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
-    <nexoSdkBinPath>D:\Pobrane\nexoSDK_47.0.1.6872\Bin\</nexoSdkBinPath>
-    <nexoSdkNarzedziaPath>D:\Pobrane\nexoSDK_47.0.1.6872\Narzedzia\</nexoSdkNarzedziaPath>
     <IsWebBootstrapper>false</IsWebBootstrapper>
-    <PublishUrl>D:\Users\aleok\Roofs_Config_send_Nexo\</PublishUrl>
+    <!-- Always prefer our HintPath directories -->
+    <AssemblySearchPaths>
+      {HintPathFromItem};
+      $(ReferencePath);
+      {TargetFrameworkDirectory};
+      {Registry:Software\Microsoft\.NETFramework,v4.0,AssemblyFoldersEx};
+      {AssemblyFolders};
+      {GAC};
+      {RawFileName};
+      .
+    </AssemblySearchPaths>
+    <PublishUrl>D:\Users\aleok\Roofs_Config_send_Nexo_service\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
     <UpdateEnabled>false</UpdateEnabled>
@@ -27,14 +36,37 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>13</ApplicationRevision>
+    <ApplicationRevision>19</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
+  <!-- LOCAL SDK (default) -->
+  <PropertyGroup>
+    <LocalNexoBin>D:\Pobrane\SDKDachy2025\nexoSDK_56.1.0.8513\Bin\</LocalNexoBin>
+  </PropertyGroup>
+  <!-- CLIENT deployments path (used only if it exists) -->
+  <PropertyGroup>
+    <ClientNexoBin>C:\Users\Public\Deployments\Nexo\HYDROBUDabf7ac1559394b41b296c5dd\Binaries\</ClientNexoBin>
+  </PropertyGroup>
+  <!-- Choose bin path per config with a SAFE fallback -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <nexoSdkBinPath>$(LocalNexoBin)</nexoSdkBinPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <!-- If client path exists, use it; otherwise fall back to local -->
+    <nexoSdkBinPath Condition="Exists('$(ClientNexoBin)InsERT.Moria.Sfera.UI.dll')">$(ClientNexoBin)</nexoSdkBinPath>
+    <nexoSdkBinPath Condition=" '$(nexoSdkBinPath)' == '' ">$(LocalNexoBin)</nexoSdkBinPath>
+  </PropertyGroup>
+  <!-- Feed the resolver (both configs) -->
+  <PropertyGroup>
+    <ReferencePath>$(nexoSdkBinPath);$(ReferencePath)</ReferencePath>
+    <ResolveAssemblyReferenceAdditionalSearchPaths>$(nexoSdkBinPath);$(ResolveAssemblyReferenceAdditionalSearchPaths)</ResolveAssemblyReferenceAdditionalSearchPaths>
+  </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
@@ -45,18 +77,19 @@
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
-    <OutputPath>..\..\..\..\..\Pobrane\nexoSDK_47.0.1.6872\Bin\</OutputPath>
+    <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>2727520A6D18E573B17640429D8F96ED2B81F8B3</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>DEFE7777E25851A0FA07F7FC79A09823CECE6DAC</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>NexoNew_TemporaryKey.pfx</ManifestKeyFile>
+    <ManifestKeyFile>NexoNew_1_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>true</GenerateManifests>
@@ -64,37 +97,66 @@
   <PropertyGroup>
     <SignManifests>true</SignManifests>
   </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>NexoKey.pfx</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <!-- References use ONLY $(nexoSdkBinPath) -->
   <ItemGroup>
     <Reference Include="InsERT.Moria.API">
       <HintPath>$(nexoSdkBinPath)InsERT.Moria.API.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
     <Reference Include="InsERT.Moria.DaneDomyslne">
       <HintPath>$(nexoSdkBinPath)InsERT.Moria.DaneDomyslne.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
     <Reference Include="InsERT.Moria.ModelDanych">
       <HintPath>$(nexoSdkBinPath)InsERT.Moria.ModelDanych.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
     <Reference Include="InsERT.Moria.Sfera">
       <HintPath>$(nexoSdkBinPath)InsERT.Moria.Sfera.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
+    <!-- Keep because App.xaml root is sferaUI:AplikacjaWpf -->
     <Reference Include="InsERT.Moria.Sfera.UI">
       <HintPath>$(nexoSdkBinPath)InsERT.Moria.Sfera.UI.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
     <Reference Include="InsERT.Mox.Core">
       <HintPath>$(nexoSdkBinPath)InsERT.Mox.Core.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
     <Reference Include="InsERT.Mox.EntityFramework.Core">
       <HintPath>$(nexoSdkBinPath)InsERT.Mox.EntityFramework.Core.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
     <Reference Include="InsERT.Mox.EntityFrameworkSupport">
       <HintPath>$(nexoSdkBinPath)InsERT.Mox.EntityFrameworkSupport.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
     <Reference Include="InsERT.Mox.Launcher">
       <HintPath>$(nexoSdkBinPath)InsERT.Mox.Launcher.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
     <Reference Include="InsERT.Mox.UIFramework">
       <HintPath>$(nexoSdkBinPath)InsERT.Mox.UIFramework.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
     </Reference>
+    <!-- System / WPF -->
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
@@ -110,6 +172,7 @@
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
   </ItemGroup>
+  <!-- Sources unchanged -->
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -154,6 +217,8 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <None Include="NexoKey.pfx" />
+    <None Include="NexoNew_1_TemporaryKey.pfx" />
     <None Include="NexoNew_TemporaryKey.pfx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -178,23 +243,16 @@
     </BootstrapperPackage>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- Post-build from LOCAL SDK (safe even in Release on your machine) -->
   <PropertyGroup>
     <PostBuildEvent>
-xcopy /i /r /e /y "$(nexoSdkBinPath)x86" "$(TargetDir)\x86"
-copy /y "$(nexoSdkBinPath)InsERT.Moria.ThemeControls.dll" "$(TargetDir)\InsERT.Moria.ThemeControls.dll"
-copy /y "$(nexoSdkBinPath)InsERT.Moria.ThemeLight.dll" "$(TargetDir)\InsERT.Moria.ThemeLight.dll"
-copy /y "$(nexoSdkBinPath)InsERT.Moria.ThemeDark.dll" "$(TargetDir)\InsERT.Moria.ThemeDark.dll"
-copy /y "$(nexoSdkBinPath)Xaml.pak" "$(TargetDir)\Xaml.pak"
-copy /y "$(nexoSdkBinPath)Xml.pak" "$(TargetDir)\Xml.pak"
-copy /y "$(nexoSdkBinPath)Sgd.pak" "$(TargetDir)\Sgd.pak"
-if exist "$(nexoSdkNarzedziaPath)PackageAndInstallerBuilder.exe" (call "$(nexoSdkNarzedziaPath)PackageAndInstallerBuilder.exe" /PlikKonfiguracji:Konfiguracja.xml) else (echo Nie można zbudować pakietu i instalatora, ponieważ nie istnieje plik: "$(nexoSdkNarzedziaPath)PackageAndInstallerBuilder.exe")
+xcopy /i /r /e /y "$(LocalNexoBin)x86" "$(TargetDir)\x86"
+copy /y "$(LocalNexoBin)InsERT.Moria.ThemeControls.dll" "$(TargetDir)\InsERT.Moria.ThemeControls.dll"
+copy /y "$(LocalNexoBin)InsERT.Moria.ThemeLight.dll" "$(TargetDir)\InsERT.Moria.ThemeLight.dll"
+copy /y "$(LocalNexoBin)InsERT.Moria.ThemeDark.dll" "$(TargetDir)\InsERT.Moria.ThemeDark.dll"
+copy /y "$(LocalNexoBin)Xaml.pak" "$(TargetDir)\Xaml.pak"
+copy /y "$(LocalNexoBin)Xml.pak" "$(TargetDir)\Xml.pak"
+copy /y "$(LocalNexoBin)Sgd.pak" "$(TargetDir)\Sgd.pak"
     </PostBuildEvent>
   </PropertyGroup>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

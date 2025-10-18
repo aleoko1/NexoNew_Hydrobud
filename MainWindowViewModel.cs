@@ -61,7 +61,6 @@ namespace NexoNew
 
         internal void PolaczZeSfera(DaneDoUruchomieniaSfery daneDoUruchomieniaSfery)
         {
-            // Uwaga: tworzenie uchwytu musi się odbywać w wątku UI.
             try
             {
                 if (UchwytDoSfery == null)
@@ -73,20 +72,29 @@ namespace NexoNew
                     UchwytDoSfery = Uchwyty.UtworzNowy(daneDoUruchomieniaSfery, postep);
 
                     CzySferaJestUruchomiona = true;
-
                 }
             }
-            catch (Exception e)
+            catch (Exception ex) // tymczasowo łapiemy wszystko
             {
-                //ExceptionHandler?.Invoke(e);
-                MessageBox.Show("Błędny login lub hasło: ", "Exception Sample", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Spróbuj podejrzeć właściwość "KomunikatUzytkownika" jeśli to wyjątek Sfery
+                var komunikatUzytkownika = ex.GetType()
+                    .GetProperty("KomunikatUzytkownika")?
+                    .GetValue(ex, null)?
+                    .ToString();
 
+                var inner = ex.InnerException?.Message;
 
+                MessageBox.Show(
+                    $"Błąd logowania do Sfery:\n{ex.Message}"
+                  + (komunikatUzytkownika != null ? $"\n\nUżytkownik:\n{komunikatUzytkownika}" : "")
+                  + (inner != null ? $"\n\nInner:\n{inner}" : ""),
+                    "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
                 CzyTrwaUruchamianieSfery = false;
             }
+
         }
     }
 }
